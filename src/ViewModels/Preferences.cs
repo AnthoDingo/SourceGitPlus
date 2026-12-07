@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -169,6 +169,18 @@ namespace SourceGitPlus.ViewModels
             }
         }
 
+        public bool ExpertMode
+        {
+            get => _expertMode;
+            set => SetProperty(ref _expertMode, value);
+        }
+
+        public bool UseLegacyLayout
+        {
+            get => _useLegacyLayout;
+            set => SetProperty(ref _useLegacyLayout, value);
+        }
+
         public bool UseFixedTabWidth
         {
             get => _useFixedTabWidth;
@@ -251,7 +263,7 @@ namespace SourceGitPlus.ViewModels
         {
             get;
             set;
-        } = false;
+        } = true;
 
         public int AutoFetchInterval
         {
@@ -814,6 +826,8 @@ namespace SourceGitPlus.ViewModels
         private int _maxHistoryCommits = 20000;
         private int _subjectGuideLength = 50;
         private bool _useFixedTabWidth = true;
+        private bool _expertMode = false;
+        private bool _useLegacyLayout = false;
         private bool _useAutoHideScrollBars = true;
         private bool _useGitHubStyleAvatar = true;
         private bool _useCompactBranchNamesInGraph = true;

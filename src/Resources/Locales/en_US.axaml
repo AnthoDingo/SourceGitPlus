@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:String x:Key="Text.Accounts.Add" xml:space="preserve">Add Account</x:String>
   <x:String x:Key="Text.Accounts.Login" xml:space="preserve">Log in</x:String>
   <x:String x:Key="Text.Accounts" xml:space="preserve">Accounts</x:String>
@@ -703,6 +703,8 @@
   <x:String x:Key="Text.Preferences.Appearance.Theme" xml:space="preserve">Theme</x:String>
   <x:String x:Key="Text.Preferences.Appearance.ThemeOverrides" xml:space="preserve">Theme Overrides</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseAutoHideScrollBars" xml:space="preserve">Use auto-hide scrollbars</x:String>
+  <x:String x:Key="Text.Preferences.Appearance.ExpertMode" xml:space="preserve">Show all toolbar buttons (expert mode)</x:String>
+  <x:String x:Key="Text.Preferences.Appearance.UseLegacyLayout" xml:space="preserve">Use classic layout (tabs in title bar, compact toolbar)</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseFixedTabWidth" xml:space="preserve">Use fixed tab width in titlebar</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseNativeWindowFrame" xml:space="preserve">Use native window frame</x:String>
   <x:String x:Key="Text.Preferences.DiffMerge" xml:space="preserve">DIFF/MERGE TOOL</x:String>
@@ -1116,4 +1118,12 @@ Manually add a branch/tag history filter will disable this feature automatically
   <x:String x:Key="Text.Remote.ReadOnly" xml:space="preserve">Read-only: never push to this remote</x:String>
   <x:String x:Key="Text.Remote.ReadOnly.Blocked" xml:space="preserve">Remote '{0}' is read-only. Push cancelled.</x:String>
   <x:String x:Key="Text.Remote.ReadOnly.Skipped" xml:space="preserve">Skipped read-only remote '{0}'.</x:String>
+  <x:String x:Key="Text.Toolbar.OpenIn" xml:space="preserve">Open in</x:String>
+  <x:String x:Key="Text.Toolbar.Branch" xml:space="preserve">Branch</x:String>
+  <x:String x:Key="Text.Toolbar.RecentStashes" xml:space="preserve">Recent Stashes</x:String>
+  <x:String x:Key="Text.Toolbar.SaveSnapshot" xml:space="preserve">Save Snapshot...</x:String>
+  <x:String x:Key="Text.Toolbar.LeanBranching" xml:space="preserve">Lean Branching</x:String>
+  <x:String x:Key="Text.Toolbar.StartBranchOn" xml:space="preserve">Start Branch on '{0}'...</x:String>
+  <x:String x:Key="Text.Toolbar.SyncBranch" xml:space="preserve">Sync '{0}' (Rebase on '{1}')</x:String>
+  <x:String x:Key="Text.Toolbar.FinishBranch" xml:space="preserve">Finish '{0}' (Merge into '{1}')...</x:String>
 </ResourceDictionary>

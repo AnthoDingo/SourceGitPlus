@@ -1,4 +1,7 @@
+﻿using System;
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Threading;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.LogicalTree;
@@ -84,6 +87,31 @@ namespace SourceGitPlus.Views
         private void OnToolBarPointerPressed(object sender, PointerPressedEventArgs e)
         {
             this.FindAncestorOfType<ChromelessWindow>()?.BeginMoveWindow(sender, e);
+        }
+
+        private void OnNotificationAttached(object sender, VisualTreeAttachmentEventArgs e)
+        {
+            if (sender is not Border { DataContext: Models.Notification notice } border)
+                return;
+
+            // Auto-dismiss after 5s; hovering pauses it, leaving restarts the countdown.
+            DispatcherTimer timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
+            timer.Tick += (_, _) =>
+            {
+                if (border.IsPointerOver)
+                    return;
+
+                timer.Stop();
+                if (DataContext is ViewModels.LauncherPage page)
+                    page.Notifications.Remove(notice);
+            };
+            border.PointerExited += (_, _) =>
+            {
+                timer.Stop();
+                timer.Start();
+            };
+            border.DetachedFromVisualTree += (_, _) => timer.Stop();
+            timer.Start();
         }
     }
 }

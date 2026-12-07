@@ -350,6 +350,19 @@ namespace SourceGitPlus.ViewModels
             }
         }
 
+        public bool IsStashesGroupExpanded
+        {
+            get => _uiStates.IsStashesExpandedInSideBar;
+            set
+            {
+                if (value != _uiStates.IsStashesExpandedInSideBar)
+                {
+                    _uiStates.IsStashesExpandedInSideBar = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public bool IsSortingLocalBranchByName
         {
             get => _uiStates.LocalBranchSortMode == Models.BranchSortMode.Name;

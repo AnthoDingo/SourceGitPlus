@@ -1,4 +1,4 @@
-<v:ChromelessWindow xmlns="https://github.com/avaloniaui"
+﻿<v:ChromelessWindow xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -21,14 +21,15 @@
   
   <Grid>
     <Grid.RowDefinitions>
-      <RowDefinition Height="{Binding #ThisControl.CaptionHeight}"/>
+      <RowDefinition Height="Auto" MinHeight="{Binding #ThisControl.CaptionHeight.Value}"/>
+      <RowDefinition Height="Auto"/>
       <RowDefinition Height="*"/>
     </Grid.RowDefinitions>
 
     <!-- Custom TitleBar -->
-    <Grid Grid.Row="0" ColumnDefinitions="Auto,32,32,*,Auto,Auto">
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto">
       <!-- Bottom border -->
-      <Border Grid.Column="0" Grid.ColumnSpan="6"
+      <Border Grid.Column="0" Grid.ColumnSpan="7"
               BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Brush.Border0}"
               Background="{DynamicResource Brush.TitleBar}"
               DoubleTapped="MaximizeOrRestoreWindow"
@@ -41,7 +42,7 @@
                                   IsVisible="{OnPlatform False, macOS=True}"/>
 
       <!-- Menu (Windows/Linux) -->
-      <Button Grid.Column="0" Classes="icon_button" VerticalAlignment="Bottom" Margin="6,0,0,3" IsVisible="{OnPlatform True, macOS=False}">
+      <Button Grid.Column="0" Classes="icon_button" VerticalAlignment="Center" Margin="10,0,0,0" IsVisible="{OnPlatform True, macOS=False}">
         <Button.Flyout>
           <MenuFlyout Placement="BottomEdgeAlignedLeft" VerticalOffset="-6">
             <MenuItem Header="{DynamicResource Text.Accounts}" Command="{x:Static s:App.OpenAccountsCommand}">
@@ -105,7 +106,8 @@
       </Button>
 
       <!-- Workspace Dropdown Menu -->
-      <Button Grid.Column="1" Classes="icon_button" VerticalAlignment="Bottom" Margin="0,0,0,1" Click="OnOpenWorkspaceMenu" HotKey="{OnPlatform Ctrl+Alt+P, macOS=⌘+Alt+P}">
+      <Button Grid.Column="1" Classes="icon_button" Width="32" VerticalAlignment="Center" Margin="4,0,0,0" Click="OnOpenWorkspaceMenu"
+              IsVisible="{Binding UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}" HotKey="{OnPlatform Ctrl+Alt+P, macOS=⌘+Alt+P}">
         <ToolTip.Tip>
           <StackPanel Orientation="Horizontal">
             <TextBlock Text="{DynamicResource Text.Workspace}" FontWeight="Bold" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
@@ -123,7 +125,8 @@
       </Button>
 
       <!-- Pages Switcher Toggle Button -->
-      <Button Grid.Column="2" Classes="icon_button" VerticalAlignment="Bottom" Margin="0,0,0,1" Click="OnOpenPagesCommandPalette" HotKey="{OnPlatform Ctrl+P, macOS=⌘+P}">
+      <Button Grid.Column="2" Classes="icon_button" Width="32" VerticalAlignment="Center" Margin="0" Click="OnOpenPagesCommandPalette"
+              IsVisible="{Binding UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}" HotKey="{OnPlatform Ctrl+P, macOS=⌘+P}">
         <ToolTip.Tip>
           <StackPanel Orientation="Horizontal">
             <TextBlock Text="{DynamicResource Text.Launcher.Pages}"
@@ -138,11 +141,43 @@
         <Path Width="13" Height="13" Margin="0,2,0,0" Data="{StaticResource Icons.Tabs}"/>
       </Button>
 
-      <!-- Pages Tabs -->
-      <v:LauncherTabBar Grid.Column="3" Height="30" Margin="0,0,16,0" VerticalAlignment="Bottom"/>
+      <!-- Active page toolbar (in the title bar, Fork-like) -->
+      <ContentControl Grid.Column="3" Content="{Binding ActivePage.Data}" VerticalAlignment="Center" Margin="12,22,16,0"
+                      IsVisible="{Binding !UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}">
+        <ContentControl.DataTemplates>
+          <DataTemplate DataType="vm:Welcome">
+            <v:WelcomeToolbar/>
+          </DataTemplate>
+          <DataTemplate DataType="vm:Repository">
+            <v:RepositoryToolbar/>
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+
+      <!-- Pages Tabs (classic layout) -->
+      <v:LauncherTabBar Grid.Column="3" Height="30" Margin="0,0,16,0" VerticalAlignment="Bottom"
+                        IsVisible="{Binding UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}"/>
+
+      <!-- Workspace (new layout): labeled like the toolbar buttons, right of Branch -->
+      <Button Grid.Column="4" Classes="icon_button" MinWidth="48" Height="44" Padding="8,0" Margin="0,22,12,0" VerticalAlignment="Center"
+              Click="OnOpenWorkspaceMenu"
+              IsVisible="{Binding !UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}">
+        <ToolTip.Tip>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{DynamicResource Text.Workspace}" FontWeight="Bold" Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}"/>
+            <TextBlock Text="{Binding ActiveWorkspace.Name}"/>
+            <TextBlock Margin="16,0,0,0" Text="{OnPlatform Ctrl+Alt+P, macOS=⌘+Alt+P}" FontSize="11"
+                       Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}" VerticalAlignment="Center"/>
+          </StackPanel>
+        </ToolTip.Tip>
+        <StackPanel>
+          <Path Width="16" Height="16" HorizontalAlignment="Center" Data="{StaticResource Icons.Workspace}" Fill="{Binding ActiveWorkspace.Brush}"/>
+          <TextBlock Margin="0,4,0,0" FontSize="11" HorizontalAlignment="Center" Text="{Binding ActiveWorkspace.Name}" MaxWidth="120" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+      </Button>
 
       <!-- Update Available Button -->
-      <Button Grid.Column="4"
+      <Button Grid.Column="5"
               Classes="icon_button"
               Height="30"
               Margin="0,0,4,0"
@@ -154,13 +189,29 @@
       </Button>
 
       <!-- Caption Buttons (Windows/Linux) -->
-      <Border Grid.Column="5" IsVisible="{Binding #ThisControl.HasRightCaptionButton}">
+      <Border Grid.Column="6" IsVisible="{Binding #ThisControl.HasRightCaptionButton}">
         <v:CaptionButtons Height="30" VerticalAlignment="Top"/>
       </Border>
     </Grid>
 
+    <!-- Pages Tabs -->
+    <Border Grid.Row="1" IsVisible="{Binding !UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}" Background="{DynamicResource Brush.ToolBar}" PointerPressed="BeginMoveWindow" DoubleTapped="MaximizeOrRestoreWindow"/>
+    <Grid Grid.Row="1" ColumnDefinitions="Auto,*" IsVisible="{Binding !UseLegacyLayout, Source={x:Static vm:Preferences.Instance}}">
+      <Button Grid.Column="0" Classes="icon_button" Width="32" Margin="4,0,0,0" VerticalAlignment="Center" Click="OnOpenPagesCommandPalette">
+        <ToolTip.Tip>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{DynamicResource Text.Launcher.Pages}" VerticalAlignment="Center"/>
+            <TextBlock Margin="8,0,0,0" Text="{OnPlatform Ctrl+P, macOS=⌘+P}" FontSize="11"
+                       Foreground="{DynamicResource MenuFlyoutItemKeyboardAcceleratorTextForeground}" VerticalAlignment="Center"/>
+          </StackPanel>
+        </ToolTip.Tip>
+        <Path Width="13" Height="13" Margin="0,2,0,0" Data="{StaticResource Icons.Tabs}"/>
+      </Button>
+      <v:LauncherTabBar Grid.Column="1" Height="30" Margin="2,0,16,0"/>
+    </Grid>
+
     <!-- Page -->
-    <ContentControl Grid.Row="1" Content="{Binding ActivePage}" Background="{DynamicResource Brush.Window}">
+    <ContentControl Grid.Row="2" Content="{Binding ActivePage}" Background="{DynamicResource Brush.Window}">
       <ContentControl.DataTemplates>
         <DataTemplate DataType="vm:LauncherPage">
           <v:LauncherPage/>
@@ -169,7 +220,7 @@
     </ContentControl>
 
     <!-- Command Palette -->
-    <Border Grid.Row="0" Grid.RowSpan="2"
+    <Border Grid.Row="0" Grid.RowSpan="3"
             Background="Transparent"
             IsVisible="{Binding CommandPalette, Converter={x:Static ObjectConverters.IsNotNull}}"
             PointerPressed="OnCloseCommandPalette">

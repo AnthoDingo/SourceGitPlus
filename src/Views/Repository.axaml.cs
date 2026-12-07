@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 using Avalonia;
 using Avalonia.Controls;
@@ -234,6 +234,16 @@ namespace SourceGitPlus.Views
                 UpdateLeftSidebarLayout();
         }
 
+        private void OnStashListSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is ListBox { SelectedItem: Models.Stash stash } list && DataContext is ViewModels.Repository repo)
+            {
+                repo.SelectedViewIndex = 2;
+                repo.StashesPage.SelectedStash = stash;
+                list.SelectedItem = null;
+            }
+        }
+
         private void OnLeftSidebarRowsChanged(object _, RoutedEventArgs e)
         {
             UpdateLeftSidebarLayout();
@@ -254,7 +264,7 @@ namespace SourceGitPlus.Views
             if (DataContext is not ViewModels.Repository { UIStates: { } } vm)
                 return;
 
-            var leftHeight = LeftSidebarGroups.Bounds.Height - 28.0 * 5 - 4;
+            var leftHeight = LeftSidebarGroups.Bounds.Height - 28.0 * 6 - 4;
             if (leftHeight <= 0)
                 return;
 
@@ -264,8 +274,23 @@ namespace SourceGitPlus.Views
             var desiredTag = vm.IsTagGroupExpanded ? 24.0 * TagsList.Rows : 0;
             var desiredSubmodule = vm.IsSubmoduleGroupExpanded ? 24.0 * SubmoduleList.Rows : 0;
             var desiredWorktree = vm.IsWorktreeGroupExpanded ? 24.0 * vm.Worktrees.Count : 0;
-            var desiredOthers = desiredTag + desiredSubmodule + desiredWorktree;
+            var desiredStash = vm.IsStashesGroupExpanded ? 24.0 * vm.StashesCount : 0;
+            var desiredOthers = desiredTag + desiredSubmodule + desiredWorktree + desiredStash;
             var hasOverflow = (desiredBranches + desiredOthers > leftHeight);
+
+            if (vm.IsStashesGroupExpanded)
+            {
+                double height = desiredStash;
+                if (hasOverflow)
+                {
+                    double test = leftHeight - desiredBranches - desiredTag - desiredSubmodule - desiredWorktree;
+                    height = test < 0 ? Math.Min(120, height) : Math.Max(120, test);
+                }
+
+                leftHeight -= height;
+                StashList.Height = height;
+                hasOverflow = (desiredBranches + desiredTag + desiredSubmodule + desiredWorktree) > leftHeight;
+            }
 
             if (vm.IsWorktreeGroupExpanded)
             {

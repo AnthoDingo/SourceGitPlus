@@ -506,8 +506,20 @@
     <Setter Property="FontStyle" Value="Italic"/>
   </Style>
   <Style Selector="TextBlock.group_header_label">
+    <Setter Property="Foreground" Value="{DynamicResource Brush.FG1}"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="TextBlock.group_header_count">
     <Setter Property="Foreground" Value="{DynamicResource Brush.FG2}"/>
-    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <!-- Sidebar group actions only appear when hovering the header (Fork-like). -->
+  <Style Selector="ToggleButton.group_expander Button.icon_button, ToggleButton.group_expander ToggleButton.line_path">
+    <Setter Property="Opacity" Value="0"/>
+  </Style>
+  <Style Selector="ToggleButton.group_expander:pointerover Button.icon_button, ToggleButton.group_expander:pointerover ToggleButton.line_path">
+    <Setter Property="Opacity" Value="1"/>
   </Style>
   <Style Selector="TextBlock.table_header">
     <Setter Property="Foreground" Value="{DynamicResource Brush.FG1}"/>
