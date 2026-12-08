@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.MergedDictionaries>
     <ResourceInclude Source="avares://SourceGitPlus/Resources/Locales/en_US.axaml"/>
   </ResourceDictionary.MergedDictionaries>
@@ -639,6 +639,8 @@
   <x:String x:Key="Text.Preferences.Appearance.Theme" xml:space="preserve">Thème</x:String>
   <x:String x:Key="Text.Preferences.Appearance.ThemeOverrides" xml:space="preserve">Dérogations de thème</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseAutoHideScrollBars" xml:space="preserve">Utiliser les barres de défilement masquées automatiquement</x:String>
+  <x:String x:Key="Text.Preferences.Appearance.ExpertMode" xml:space="preserve">Afficher tous les boutons de la barre d'outils (mode expert)</x:String>
+  <x:String x:Key="Text.Preferences.Appearance.UseLegacyLayout" xml:space="preserve">Utiliser l'ancienne interface (onglets dans la barre de titre, barre d'outils compacte)</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseFixedTabWidth" xml:space="preserve">Utiliser des onglets de taille fixe dans la barre de titre</x:String>
   <x:String x:Key="Text.Preferences.Appearance.UseNativeWindowFrame" xml:space="preserve">Utiliser un cadre de fenêtre natif</x:String>
   <x:String x:Key="Text.Preferences.DiffMerge" xml:space="preserve">OUTIL DIFF/MERGE</x:String>
@@ -994,4 +996,12 @@
   <x:String x:Key="Text.Remote.ReadOnly" xml:space="preserve">Lecture seule : ne jamais pousser vers ce dépôt distant</x:String>
   <x:String x:Key="Text.Remote.ReadOnly.Blocked" xml:space="preserve">Le dépôt distant '{0}' est en lecture seule. Push annulé.</x:String>
   <x:String x:Key="Text.Remote.ReadOnly.Skipped" xml:space="preserve">Dépôt distant en lecture seule ignoré : '{0}'.</x:String>
+  <x:String x:Key="Text.Toolbar.OpenIn" xml:space="preserve">Ouvrir</x:String>
+  <x:String x:Key="Text.Toolbar.Branch" xml:space="preserve">Branche</x:String>
+  <x:String x:Key="Text.Toolbar.RecentStashes" xml:space="preserve">Stashes récents</x:String>
+  <x:String x:Key="Text.Toolbar.SaveSnapshot" xml:space="preserve">Enregistrer un instantané...</x:String>
+  <x:String x:Key="Text.Toolbar.LeanBranching" xml:space="preserve">Lean Branching</x:String>
+  <x:String x:Key="Text.Toolbar.StartBranchOn" xml:space="preserve">Créer une branche depuis '{0}'...</x:String>
+  <x:String x:Key="Text.Toolbar.SyncBranch" xml:space="preserve">Synchroniser '{0}' (rebase sur '{1}')</x:String>
+  <x:String x:Key="Text.Toolbar.FinishBranch" xml:space="preserve">Terminer '{0}' (merge dans '{1}')...</x:String>
 </ResourceDictionary>

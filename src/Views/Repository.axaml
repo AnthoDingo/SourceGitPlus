@@ -280,9 +280,9 @@
               <TextBox Grid.Row="0"
                        x:Name="FilterBox"
                        Height="24"
-                       Margin="6,6,4,0"
+                       Margin="6,6,4,2"
                        BorderThickness="1"
-                       CornerRadius="13"
+                       CornerRadius="4"
                        BorderBrush="{DynamicResource Brush.Border2}"
                        Watermark="{DynamicResource Text.Repository.Filter}"
                        Text="{Binding Filter, Mode=TwoWay}"
@@ -310,14 +310,13 @@
                 </TextBox.InnerRightContent>
               </TextBox>
 
-              <Grid Grid.Row="1" x:Name="LeftSidebarGroups" Margin="0,4,0,0" RowDefinitions="28,Auto,28,Auto,28,Auto,28,Auto,28,Auto" SizeChanged="OnLeftSidebarSizeChanged">
+              <Grid Grid.Row="1" x:Name="LeftSidebarGroups" Margin="0,4,0,0" RowDefinitions="28,Auto,28,Auto,28,Auto,28,Auto,28,Auto,28,Auto" SizeChanged="OnLeftSidebarSizeChanged">
                 <!-- Local Branches -->
                 <ToggleButton Grid.Row="0" Classes="group_expander" IsChecked="{Binding IsLocalBranchGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto">
-                    <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Local}" Fill="{DynamicResource Brush.FG2}"/>
+                  <Grid ColumnDefinitions="0,*,Auto">
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.LocalBranches}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding LocalBranchesCount, StringFormat='({0})'}" Margin="4,0,0,0"/>
+                      <TextBlock Classes="group_header_count" Text="{Binding LocalBranchesCount}" Margin="4,0,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2"
                             Classes="icon_button"
@@ -344,11 +343,10 @@
 
                 <!-- Remotes -->
                 <ToggleButton Grid.Row="2" Classes="group_expander" IsChecked="{Binding IsRemoteGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto">
-                    <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Remotes}" Fill="{DynamicResource Brush.FG2}"/>
+                  <Grid ColumnDefinitions="0,*,Auto,Auto">
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Remotes}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Remotes, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
+                      <TextBlock Classes="group_header_count" Text="{Binding Remotes.Count}" Margin="6,0,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2"
                             Classes="icon_button"
@@ -378,11 +376,10 @@
 
                 <!-- Tags -->
                 <ToggleButton Grid.Row="4" Classes="group_expander" IsChecked="{Binding IsTagGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
-                    <Path Grid.Column="0" Width="11" Height="11" Margin="0,1,0,0" HorizontalAlignment="Left" Data="{StaticResource Icons.Tags}" Fill="{DynamicResource Brush.FG2}"/>
+                  <Grid ColumnDefinitions="0,*,Auto,Auto,Auto">
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Tags}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Tags, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
+                      <TextBlock Classes="group_header_count" Text="{Binding Tags.Count}" Margin="6,0,0,0"/>
                     </StackPanel>
                     <ToggleButton Grid.Column="2"
                                   Classes="line_path"
@@ -426,11 +423,10 @@
 
                 <!-- Submodules -->
                 <ToggleButton Grid.Row="6" Classes="group_expander" IsChecked="{Binding IsSubmoduleGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto,Auto">
-                    <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Submodules}" Fill="{DynamicResource Brush.FG2}"/>
+                  <Grid ColumnDefinitions="0,*,Auto,Auto,Auto">
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Submodules}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Submodules, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
+                      <TextBlock Classes="group_header_count" Text="{Binding Submodules.Count}" Margin="6,0,0,0"/>
                     </StackPanel>
                     <ToggleButton Grid.Column="2"
                                   Classes="line_path"
@@ -471,11 +467,10 @@
 
                 <!-- Worktrees -->
                 <ToggleButton Grid.Row="8" Classes="group_expander" IsChecked="{Binding IsWorktreeGroupExpanded, Mode=TwoWay}">
-                  <Grid ColumnDefinitions="16,*,Auto,Auto">
-                    <Path Grid.Column="0" Width="11" Height="11" HorizontalAlignment="Left" Data="{StaticResource Icons.Worktrees}" Fill="{DynamicResource Brush.FG2}"/>
+                  <Grid ColumnDefinitions="0,*,Auto,Auto">
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                       <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Repository.Worktrees}"/>
-                      <TextBlock Classes="group_header_label" Text="{Binding Worktrees, Converter={x:Static c:ListConverters.ToCount}}" Margin="4,0,0,0"/>
+                      <TextBlock Classes="group_header_count" Text="{Binding Worktrees.Count}" Margin="6,0,0,0"/>
                     </StackPanel>
                     <Button Grid.Column="2"
                             Classes="icon_button"
@@ -583,6 +578,40 @@
                                 Data="{StaticResource Icons.Lock}"
                                 Fill="{DynamicResource Brush.FG2}"
                                 IsVisible="{Binding IsLocked, Mode=OneWay}"/>
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Stashes -->
+                <ToggleButton Grid.Row="10" Classes="group_expander" IsChecked="{Binding IsStashesGroupExpanded, Mode=TwoWay}" IsVisible="{Binding !IsBare}">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Classes="group_header_label" Text="{DynamicResource Text.Stashes}"/>
+                    <TextBlock Classes="group_header_count" Text="{Binding StashesCount}" Margin="6,0,0,0"/>
+                  </StackPanel>
+                </ToggleButton>
+                <ListBox Grid.Row="11"
+                         x:Name="StashList"
+                         Height="0"
+                         Margin="6,0,4,0"
+                         Classes="repo_left_content_list"
+                         ItemsSource="{Binding StashesPage.Stashes, Mode=OneWay}"
+                         SelectionMode="Single"
+                         SelectionChanged="OnStashListSelectionChanged"
+                         PropertyChanged="OnWorktreeListPropertyChanged"
+                         IsVisible="{Binding IsStashesGroupExpanded, Mode=OneWay}">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                      <Setter Property="CornerRadius" Value="4"/>
+                    </Style>
+                  </ListBox.Styles>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate DataType="m:Stash">
+                      <Border Height="24" Background="Transparent" ToolTip.Tip="{Binding Message}" ToolTip.Placement="Right">
+                        <Grid ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                          <Path Grid.Column="0" Width="11" Height="11" Margin="9,0,0,0" Data="{StaticResource Icons.Stashes}" Fill="{DynamicResource Brush.FG2}"/>
+                          <TextBlock Grid.Column="1" Margin="8,0,0,0" Text="{Binding Subject}" TextTrimming="CharacterEllipsis"/>
                         </Grid>
                       </Border>
                     </DataTemplate>

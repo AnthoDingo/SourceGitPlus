@@ -213,6 +213,12 @@ namespace SourceGitPlus.Models
             set;
         } = false;
 
+        public bool IsStashesExpandedInSideBar
+        {
+            get;
+            set;
+        } = false;
+
         public List<string> ExpandedBranchNodesInSideBar
         {
             get;
